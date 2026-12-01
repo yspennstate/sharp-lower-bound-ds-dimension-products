@@ -1,0 +1,303 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,array,graphicx,caption,placeins,microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\captionsetup{font=small,labelfont=bf,skip=7pt}
+\setlength{\emergencystretch}{1.5em}
+
+\hypersetup{
+  pdftitle={A sharp lower bound for DS dimension under products and a counterexample to a stated product inequality},
+  pdfauthor={Yitzchak Shmalo},
+  pdfsubject={Exact universal lower envelope max(a, b, a+b-2), binary two-point counterexample to a+b-1, and support-spanning upper bound 2(a+b)-1 for DS dimension of product classes}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\DS}{\operatorname{DSdim}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
+
+\title[Sharp lower bound for DS dimension under products]{A sharp lower bound for DS dimension under products and a counterexample to a stated product inequality}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{68Q32, 05D05, 05C65}
+\keywords{Daniely--Shalev-Shwartz dimension, DS dimension, product hypothesis classes, pseudo-cubes, multiclass learning, support spanning}
+
+\begin{document}
+
+\begin{abstract}
+Let $\cF \subseteq Y^X$ and $\cG \subseteq Z^W$ be nonempty classes of total functions on nonempty domains with finite Daniely--Shalev-Shwartz dimensions $a = \DS(\cF)$ and $b = \DS(\cG)$. We prove the sharp universal lower bound $\DS(\cF \otimes \cG) \ge \max\{a, b, a + b - 2\}$ and show that full binary classes on domains of sizes $a, b \ge 1$ attain equality. In particular, taking $a = b = 2$ gives $\DS(\cF \otimes \cG) = 2$, contradicting the lower bound $a + b - 1$ stated in Proposition~3(2) of Hanneke, Moran, and Waknine (2024) and Proposition~41(2) of its companion paper. We also derive the universal upper bound $\DS(\cF \otimes \cG) \le 2(a + b) - 1$ for $a + b > 0$ via coordinate-support spanning and density counting.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+A finite nonempty set $P \subseteq L^d$ is a \emph{pseudo-cube} of dimension $d$ if for every $p \in P$ and every coordinate $i \in [d]$ there exists $p' \in P$ such that $p'_i \ne p_i$ and $p'_j = p_j$ for all $j \ne i$. A set $A = \{x_1, \dots, x_d\}$ of distinct points is \emph{DS-shattered} by a class $\cF \subseteq Y^X$ if the restriction $\cF|_A$ contains a finite nonempty pseudo-cube. The \emph{Daniely--Shalev-Shwartz dimension} $\DS(\cF)$ is the supremum of such sizes $d$ (taking $\DS(\cF) = 0$ if no singleton is shattered; the empty-coordinate pseudo-cube is $\{()\}$).
+
+For nonempty classes of total functions $\cF \subseteq Y^X$ and $\cG \subseteq Z^W$ on nonempty domains (where label sets $Y, Z$ may be infinite), define the paired-input, paired-label product class on $X \times W$ with label alphabet $Y \times Z$ by
+\[
+\cF \otimes \cG = \bigl\{h_{f, g} : h_{f, g}(x, w) = (f(x), g(w)),\; f \in \cF,\; g \in \cG\bigr\}.
+\]
+For any finite sample $S \subseteq X \times W$, let $\Gamma(S)$ be the bipartite incidence graph on the coordinate projections $U = \{x : (x, w) \in S\}$ and $V = \{w : (x, w) \in S\}$ whose edges are the pairs in $S$, and write $\deg_S(x), \deg_S(w)$ for the degrees in $\Gamma(S)$.
+
+Hanneke, Moran, and Waknine~\cite[Section~3.2, Open Question~6]{HMWopen2024} asked for tight bounds on $\DS(\cF \otimes \cG)$ in terms of $a = \DS(\cF)$ and $b = \DS(\cG)$ (after proving Natarajan bounds $d_N(\cF) + d_N(\cG) - 2 \le d_N(\cF \otimes \cG) \le d_N(\cF) + d_N(\cG)$ and additivity of Littlestone dimension). Their Proposition~3(2) (also~\cite[Appendix~C.2, Proposition~41(2)]{HMWlist2024}) stated that $\mathrm{DS}_{\min(k, k')}(\cF \otimes \cG) \ge \mathrm{DS}_k(\cF) + \mathrm{DS}_{k'}(\cG) - 1$; specialized to $k = k' = 1$, this asserts $\DS(\cF \otimes \cG) \ge a + b - 1$. Here we show that this bound fails whenever $a, b \ge 2$ and determine the exact universal lower envelope.
+
+\begin{theorem}[Exact universal lower envelope and upper bound]\label{thm:main}
+Let $\cF \subseteq Y^X$ and $\cG \subseteq Z^W$ be nonempty total classes on nonempty domains with finite dimensions $a = \DS(\cF)$ and $b = \DS(\cG)$.
+\begin{enumerate}
+\item For all integers $a, b \ge 0$,
+\begin{equation}\label{eq:lower}
+\DS(\cF \otimes \cG) \ge L(a, b) := \max\{a, b, a + b - 2\},
+\end{equation}
+and equality is attained for every pair $(a, b) \ge (0, 0)$ (for $a, b \ge 1$, by the full binary classes $\{0, 1\}^{[a]}$ and $\{0, 1\}^{[b]}$). In particular, $\DS(\{0, 1\}^{\{1, 2\}} \otimes \{0, 1\}^{\{1, 2\}}) = 2 < 2 + 2 - 1$, refuting~\cite[Proposition~3(2)]{HMWopen2024} and~\cite[Proposition~41(2)]{HMWlist2024}.
+\item If $a + b > 0$, then
+\begin{equation}\label{eq:upper}
+\DS(\cF \otimes \cG) \le 2(a + b) - 1.
+\end{equation}
+If $a = 0$ or $b = 0$, then $\DS(\cF \otimes \cG) = a + b$.
+\end{enumerate}
+\end{theorem}
+
+Intuitively, why does $a + b - 1$ fail and drop to $a + b - 2$? Because product outputs $(f(x), g(w))$ are ordered pairs, agreeing on another sample point $(x, w')$ freezes $f(x)$, and agreeing on $(x', w)$ freezes $g(w)$. Consequently, any edge $(x, w) \in S$ whose two endpoints both have degree at least $2$ in $\Gamma(S)$ is completely locked by the remaining points of $S$ and can never change alone in a pseudo-cube. Thus every DS-shattered sample $S$ must be a \emph{star forest} (Figure~\ref{fig:counterexample}). A single star on $[a] \times [b]$ has at most $\max\{a, b\}$ edges, while a forest with $c \ge 2$ components has at most $(a + b) - c \le a + b - 2$ edges—explaining both the failure of the bridge edge $(u_1, v_1)$ in~\cite[Proposition~41(2)]{HMWlist2024} and the exact lower envelope $L(a, b)$ (Figure~\ref{fig:envelope}). On the upper side, adapting the support-spanning lemma of~\cite{HMMS2026} and density counting of~\cite{Pab2026} shows that repeated inputs incur zero extra direction cost, immediately giving~\eqref{eq:upper}.
+
+Section~\ref{sec:obstruction} proves the star-forest obstruction, evaluates $\DS(Y^{[n]} \otimes Z^{[m]})$, and details the $(2, 2)$ counterexample. Section~\ref{sec:lower} proves the universal lower envelope, the zero-dimensional identity, and the anchored $a + b$ construction. Section~\ref{sec:upper} proves the self-contained support-spanning upper bound~\eqref{eq:upper}. Section~\ref{sec:comp} summarizes independent exact computations and open questions.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_ds_product_lower_envelope.pdf}
+\caption{Exact universal lower envelope versus the refuted prior expression for $1 \le a, b \le 4$. (A) Exact $\DS(\{0, 1\}^{[a]} \otimes \{0, 1\}^{[b]}) = L(a, b) = \max\{a, b, a + b - 2\}$. (B) Refuted expression $a + b - 1$. (C) Difference $(a + b - 1) - L(a, b)$, equal to $1$ whenever $a, b \ge 2$ (red frame: the two-point counterexample $(a, b) = (2, 2)$).}
+\label{fig:envelope}
+\end{figure}
+
+\section{The star-forest incidence obstruction and counterexample}\label{sec:obstruction}
+
+\begin{lemma}[Star-forest obstruction]\label{lem:leaf}
+If a nonempty sample $S \subseteq X \times W$ is DS-shattered by $\cF \otimes \cG$, then every edge of $\Gamma(S)$ has an endpoint of degree $1$. Equivalently, every connected component of $\Gamma(S)$ with an edge is a star.
+\end{lemma}
+
+\begin{proof}
+Suppose $e = (x, w) \in S$ satisfies $\deg_S(x) \ge 2$ and $\deg_S(w) \ge 2$, and pick distinct edges $(x, w')$ and $(x', w)$ in $S$. If two product functions $h_{f, g}$ and $h_{f', g'}$ agree on $S \setminus \{e\}$, agreement at $(x, w')$ forces $f(x) = f'(x)$ and agreement at $(x', w)$ forces $g(w) = g'(w)$, so they also agree at $e$. Hence no point in any restriction subset $P \subseteq (\cF \otimes \cG)|_S$ has a neighbor in coordinate $e$, ruling out a pseudo-cube.
+
+Because no edge can connect two vertices of degree at least $2$, any connected component contains at most one vertex of degree at least $2$ (a shortest path between two such vertices would contain an edge joining two vertices of degree at least $2$), so every nontrivial component is a star.
+\end{proof}
+
+\begin{theorem}[Full classes]\label{thm:full}
+For integers $n, m \ge 1$ and label sets $Y, Z$ each of size at least $2$,
+\[
+\DS\bigl(Y^{[n]} \otimes Z^{[m]}\bigr) = \max\{n, m, n + m - 2\}.
+\]
+More precisely, a nonempty sample $S \subseteq [n] \times [m]$ is DS-shattered by $Y^{[n]} \otimes Z^{[m]}$ if and only if $\Gamma(S)$ is a star forest.
+\end{theorem}
+
+\begin{proof}
+Necessity follows from Lemma~\ref{lem:leaf}. For sufficiency, restrict to two labels in $Y$ and two in $Z$, giving a finite restriction class on $S$. For each edge $e \in S$, pick an endpoint of degree $1$ in $\Gamma(S)$; toggling the label at that endpoint changes the output solely at $e$, so this finite restriction is itself a pseudo-cube.
+
+If a star forest on $[n] \times [m]$ has $1$ nontrivial component, it has at most $\max\{n, m\}$ edges; if it has $c \ge 2$ nontrivial components covering $v \le n + m$ vertices, it has $v - c \le n + m - 2$ edges. A single star spanning either side attains $\max\{n, m\}$, and when $n, m \ge 2$, fixing $x_0 \in [n]$ and $w_0 \in [m]$ and taking the two disjoint stars $\{(x, w_0) : x \ne x_0\} \cup \{(x_0, w) : w \ne w_0\}$ attains $n + m - 2$.
+\end{proof}
+
+\begin{corollary}[Counterexample to $a + b - 1$]\label{cor:counter}
+Let $\cF = \cG = \{0, 1\}^{\{1, 2\}}$. Then $\DS(\cF) = \DS(\cG) = 2$, whereas $\DS(\cF \otimes \cG) = 2 < 2 + 2 - 1$.
+\end{corollary}
+
+\begin{proof}
+Every three edges of $K_{2, 2}$ form a path $P_4$ whose middle edge has both endpoints of degree $2$, and all four edges have every endpoint of degree $2$; neither is a star forest, while any two edges are shattered (Figure~\ref{fig:counterexample}).
+\end{proof}
+
+\begin{remark}\label{rem:bug}
+The proof of~\cite[Proposition~41(2)]{HMWlist2024} places a witness on both arms of a double star \emph{together with} the central bridge edge $(u_1, v_1)$. Whenever $a, b \ge 2$, both endpoints of $(u_1, v_1)$ have degree at least $2$, so $(u_1, v_1)$ has zero coordinate neighbors. Deleting the bridge edge yields the sharp two-star construction of Theorem~\ref{thm:lower}.
+\end{remark}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_binary_counterexample_structure.pdf}
+\caption{Full binary two-point counterexample $\cF = \cG = \{0, 1\}^{\{1, 2\}}$. (A) All 16 product functions on $\{1, 2\}^2$, where each two-digit entry is an atomic ordered-pair label. (B) A three-point sample whose central red edge $(x_1, w_1)$ has both endpoints of degree $2$ and zero neighbor pairs. (C) Exact shattering census across all 16 subsets: $1, 4, 6, 0, 0$ shattered samples of sizes $0$ through $4$.}
+\label{fig:counterexample}
+\end{figure}
+
+\section{The universal lower envelope and anchored classes}\label{sec:lower}
+
+\begin{theorem}[Universal lower envelope]\label{thm:lower}
+For nonempty total classes $\cF \subseteq Y^X$ and $\cG \subseteq Z^W$ on nonempty domains with finite dimensions $a, b \ge 0$, $\DS(\cF \otimes \cG) \ge \max\{a, b, a + b - 2\}$, and equality is attained for every pair $(a, b) \ge (0, 0)$.
+\end{theorem}
+
+\begin{proof}
+Fixing any $g \in \cG$ and $w \in W$ embeds every pseudo-cube of $\cF$ into $(\cF \otimes \cG)|_{X \times \{w\}}$, giving $\DS(\cF \otimes \cG) \ge a$, and symmetrically $\ge b$. If $a, b \ge 1$, choose finite pseudo-cubes $A \subseteq \cF|_{\{x_0, \dots, x_{a - 1}\}}$ and $B \subseteq \cG|_{\{w_0, \dots, w_{b - 1}\}}$, and fix labels $\alpha, \beta$ attained at $x_0, w_0$. Restricting $A$ to the slice with value $\alpha$ at $x_0$ and dropping $x_0$ preserves all neighbors in coordinates $1, \dots, a - 1$, yielding a finite nonempty pseudo-cube $A'$ of dimension $a - 1$, and likewise a pseudo-cube $B'$ of dimension $b - 1$. On the $a + b - 2$ distinct points
+\[
+S = \{(x_i, w_0) : 1 \le i < a\} \cup \{(x_0, w_j) : 1 \le j < b\},
+\]
+the product realizes all words assigning $(u_i, \beta)$ on the first arm and $(\alpha, v_j)$ on the second arm for $(u, v) \in A' \times B'$, forming a pseudo-cube of dimension $a + b - 2$.
+
+Equality for $a, b \ge 1$ is attained by $\{0, 1\}^{[a]}$ and $\{0, 1\}^{[b]}$ (Theorem~\ref{thm:full}); equality when $a = 0$ or $b = 0$ follows from Proposition~\ref{prop:zero}.
+\end{proof}
+
+\begin{proposition}[Zero- and infinite-dimensional factors]\label{prop:zero}
+A nonempty total class has DS dimension $0$ if and only if it is a singleton. If $a = 0$ or $b = 0$, then $\DS(\cF \otimes \cG) = a + b$. If either factor has infinite DS dimension, then $\DS(\cF \otimes \cG) = \infty$.
+\end{proposition}
+
+\begin{proof}
+Two distinct functions differ at some point and shatter that singleton, whereas a singleton shatters nothing. If $\cF = \{f_0\}$, no DS-shattered sample can contain two points with the same $w$ (changing the second coordinate at one forces the same change at the other while the first coordinate is fixed), so projecting onto $W$ gives an injective pseudo-cube of $\cG$, proving $\DS(\cF \otimes \cG) \le b$. The fixed-input embedding yields the reverse inequality and the infinite-dimension claim.
+\end{proof}
+
+\begin{proposition}[Anchored classes attaining $a + b$]\label{prop:anchor}
+For every $a, b \ge 1$, there exist binary classes $\cF, \cG$ with $\DS(\cF) = a$, $\DS(\cG) = b$, and $\DS(\cF \otimes \cG) = a + b$.
+\end{proposition}
+
+\begin{proof}
+Let $\cF$ consist of all binary functions on $a$ variable points extended by $0$ at an anchor point $x_*$, and define $\cG$ symmetrically on $b$ variable points plus $w_*$. The two arms $\{(x, w_*)\}$ and $\{(x_*, w)\}$ over variable points shatter $a + b$ points. Conversely, every coordinate of a pseudo-cube must change at some variable input, which must have degree $1$ in $\Gamma(S)$ by Lemma~\ref{lem:leaf}; assigning each edge a degree-$1$ variable endpoint gives an injection into the $a + b$ variable inputs.
+\end{proof}
+
+\section{Upper bound from support spanning and density counting}\label{sec:upper}
+
+To keep the proof of~\eqref{eq:upper} self-contained and independent of external normalization conventions, we prove the two algebraic lemmas from~\cite{HMMS2026,Pab2026} directly.
+
+\begin{lemma}[Support spanning, after~\cite{HMMS2026,Pab2026}]\label{lem:span}
+Let $H$ be a finite nonempty class on a finite domain $T$ with $\DS(H) \le d$. Then $\R^H$ is spanned by functions depending on at most $d$ coordinates of $T$ (including the constant function $\one$).
+\end{lemma}
+
+\begin{proof}
+Induct on $|T| + |H|$. If $|T| \le d$, the claim is immediate. Otherwise $H$ contains no pseudo-cube on $T$, so some $h \in H$ lacks a neighbor in some direction $i \in T$. Since $\DS(H_{-i}) \le d$, induction expresses the point indicator $\one_{\{h_{-i}\}}$ on $H_{-i}$ as a linear combination of functions of at most $d$ coordinates; pulling back to $H$ gives $\one_{\{h\}}$ because $h$ is unique in its fiber. If $H \setminus \{h\}$ is nonempty, apply induction on $H \setminus \{h\}$, extend each coordinate function arbitrarily to $H$, and adjust its value at $h$ via $\one_{\{h\}}$.
+\end{proof}
+
+For finite nonempty $P \subseteq L^n$, say $\phi : P \to \R$ is \emph{constant in direction $i$} if it is constant on every fiber of $P \to P_{-i}$, and let $D(\phi) \subseteq [n]$ be the set of directions where $\phi$ is not constant.
+
+\begin{lemma}[Finite density count, after~\cite{Pab2026}]\label{lem:density}
+Suppose $\R^P$ has a spanning family containing $\one$ whose members each satisfy $|D(\phi)| \le s$. Writing $N = |P|$,
+\[
+\rho(P) := \frac{1}{N} \sum_{i = 1}^n \bigl(N - |P_{-i}|\bigr) \le s \frac{N - 1}{N}.
+\]
+If $P$ is a pseudo-cube, then $n / 2 \le \rho(P)$.
+\end{lemma}
+
+\begin{proof}
+Extract a basis $\mathcal{B}$ of $\R^P$ of size $N$ from the spanning family with $\one \in \mathcal{B}$. Because the subspace of functions constant in direction $i$ has dimension $|P_{-i}|$, at least $N - |P_{-i}|$ members of $\mathcal{B}$ satisfy $i \in D(\phi)$. Summing over $i \in [n]$ yields $\sum_{i = 1}^n (N - |P_{-i}|) \le \sum_{\phi \in \mathcal{B} \setminus \{\one\}} |D(\phi)| \le s(N - 1)$. In a pseudo-cube every fiber has size at least $2$, so $|P_{-i}| \le N / 2$ and $\rho(P) \ge n / 2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(2)]
+Let $S = \{(x_i, w_i) : i \in [n]\}$ carry a finite nonempty pseudo-cube $P \subseteq (\cF \otimes \cG)|_S$, with projections $U = \{x_i\}$ and $V = \{w_i\}$. Each $p \in P$ uniquely determines restrictions $f_p \in A \subseteq \cF|_U$ and $g_p \in B \subseteq \cG|_V$, embedding $P \hookrightarrow A \times B$ with $\DS(A) \le a$ and $\DS(B) \le b$. By Lemma~\ref{lem:span}, $\R^A$ is spanned by functions $\phi(f)$ depending on subsets $I \subseteq U$ of size at most $a$, and $\R^B$ by functions $\psi(g)$ depending on $J \subseteq V$ of size at most $b$; their products $q(p) = \phi(f_p)\psi(g_p)$ span $\R^{A \times B}$ (and hence $\R^P$) and include $\one$.
+
+Fix a generator $q(p) = \phi(f_p)\psi(g_p)$ with coordinate supports $I \subseteq U$ and $J \subseteq V$. If $p, p' \in P$ agree off position $i$, then $f_p$ and $f_{p'}$ can differ at $x_i$ only if $\deg_S(x_i) = 1$ (any second edge at $x_i$ forces $f_p(x_i) = f_{p'}(x_i)$), and likewise for $w_i$. Hence $i \in D(q)$ implies either ($x_i \in I$ and $\deg_S(x_i) = 1$) or ($w_i \in J$ and $\deg_S(w_i) = 1$). Because each degree-$1$ vertex belongs to a unique edge of $S$, we obtain $|D(q)| \le |I| + |J| \le a + b$. Applying Lemma~\ref{lem:density} with $s = a + b > 0$ gives
+\[
+\frac{n}{2} \le \rho(P) \le (a + b) \frac{N - 1}{N} < a + b,
+\]
+so $n \le 2(a + b) - 1$. Taking the supremum over all finite witnesses proves~\eqref{eq:upper} even for infinite classes and infinite label alphabets.
+\end{proof}
+
+\section{Exact finite computations and open questions}\label{sec:comp}
+
+Three separate exact-arithmetic Python programs (\texttt{explore.py}, \texttt{audit\_product.py}, and \texttt{independent\_audit.py}) check every structural claim without floating-point approximation (Figure~\ref{fig:audit}): exact agreement between peeling and brute-force subset DS checkers across 2,551 projections; full binary grids $1 \le n, m \le 4$; all 225 ordered binary two-point pairs and 160 seeded multiclass products; 200 tensor-generator samples (2,227 generators); and a zero-pruning separate suite visiting 7,092 product cases (2,425 binary, 2,200 ternary, 2,200 quaternary, 240 mixed/larger-domain, 19 full-class, and 8 anchored pairs, recording 934 violations of $a + b - 1$ in the three main suites and zero violations of Theorem~\ref{thm:main}), 1,726,494 coordinate-sample checks, 7,364,377 literal candidate witness subsets (including all 459,826 nonempty subsets on the $(2, 2)$ counterexample), all 65,535 nonempty quaternary two-point classes (counts $16, 16{,}128, 49{,}391$ at dimensions $0, 1, 2$), 6- and 8-cycle controls ($\DS = 2$, Natarajan dimension $1$), and 1,016 exact rational support-spanning and density checks.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_multiclass_referee_audit.pdf}
+\caption{Exact computational verification. (A) Product cases and violations of the refuted bound $a + b - 1$ (red) across primary and separate suites (934 violations across the three main separate suites). (B) Complete DS-dimension distribution of all 65,535 nonempty quaternary two-point classes. (C) Separate suite exact coverage and zero violations of Theorem~\ref{thm:main}.}
+\label{fig:audit}
+\end{figure}
+
+\subsection*{Scope limits and open questions}
+For positive finite $a, b$, Theorem~\ref{thm:main} establishes $\max\{a, b, a + b - 2\} \le \DS(\cF \otimes \cG) \le 2(a + b) - 1$, where the lower envelope is exact for every $(a, b)$ and Proposition~\ref{prop:anchor} attains $a + b$. The main open question remaining from~\cite[Open Question~6]{HMWopen2024} is determining the exact universal upper envelope: whether $\DS(\cF \otimes \cG) \le a + b$ holds universally (matching the anchored construction) or whether some multiclass product achieves dimension strictly above $a + b$. Extending the sharp lower envelope to list DS dimensions $\mathrm{DS}_k$ ($k \ge 2$) also remains open.
+
+\section*{Acknowledgements and funding}
+This paper builds directly on the product-dimension question and list-learning framework of S.~Hanneke, S.~Moran, and T.~Waknine~\cite{HMWopen2024,HMWlist2024} and uses the support-spanning and density-counting methods of S.~Hanneke, Q.~Meng, S.~Moran, and A.~Shaeiri~\cite{HMMS2026} and C.~Pabbaraju~\cite{Pab2026}. While support spanning and density counting were established in~\cite{HMMS2026,Pab2026}, the star-forest obstruction (Lemma~\ref{lem:leaf}), the exact full-class formula (Theorem~\ref{thm:full}), the binary two-point counterexample refuting~\cite[Proposition~3(2)]{HMWopen2024} (Corollary~\ref{cor:counter}), the sharp universal lower envelope $L(a, b) = \max\{a, b, a + b - 2\}$ (Theorem~\ref{thm:lower}), the anchored $a + b$ classes (Proposition~\ref{prop:anchor}), and the degree-$1$ product adaptation giving $2(a + b) - 1$ (Theorem~\ref{thm:main}(2)) are new contributions of this work. Research, literature checks, and computational verification were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/sharp-lower-bound-ds-dimension-products}
+archive the LaTeX source files, vector figures, figure-generation script, and all three standalone Python verification scripts (\texttt{explore.py}, \texttt{audit\_product.py}, and \texttt{independent\_audit.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper builds on the prior work of the human mathematicians cited in the references (including \cite{HMWopen2024,HMWlist2024,HMMS2026,Pab2026}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 6 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.1), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 4 Neon and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled primary-source literature checks, proof drafting, counterexample searches on small and boundary cases (including the $(2, 2)$ binary counterexample to $a + b - 1$, the bridge-edge failure diagnosis, and 6-/8-cycle multiclass controls), exact-arithmetic Python scripts, and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled exposition revision, notation auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and invalid candidate shortcuts (such as accepting the published $a + b - 1$ bound without verifying the bridge edge, conflating binary factor VC dimension with four-label product DS dimension, or treating finite negative searches as a universal upper bound) were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (published proceedings PDFs and public preprints), verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed Python verification scripts using purely exact integer and rational arithmetic (tolerance $0$) across 7092 cases of product pairs (covering alphabets $2 \le q \le 4$ and domains $1 \le n, m \le 4$), 1726494 coordinate-sample checks, 7364377 literal candidate witness subsets (including all 459826 subsets for the $(2, 2)$ counterexample), 65535 quaternary two-point factor classes, 2551 peeling-versus-brute-force oracle comparisons, and 1016 exact rational support-spanning and density checks, re-deriving load-bearing numbers from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, symbol table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\appendix
+
+\section{Table of symbols}\label{app:symbols}
+
+Table~\ref{tab:symbols} lists the main notation used throughout the paper.
+
+\begin{table}[hbp]
+\centering
+\caption{Symbols used throughout the paper.}
+\label{tab:symbols}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{0.24\linewidth}p{0.54\linewidth}p{0.16\linewidth}@{}}
+\toprule
+Symbol & Meaning & Where defined \\
+\midrule
+$\cF \subseteq Y^X, \cG \subseteq Z^W$ & Factor classes, input domains, and label sets & Section~\ref{sec:intro} \\
+$\DS(\mathcal{H}), a, b$ & Daniely--Shalev-Shwartz dimension; $a = \DS(\cF)$, $b = \DS(\cG)$ & Section~\ref{sec:intro} \\
+$\cF \otimes \cG, h_{f, g}$ & Paired-input, paired-label product class & Section~\ref{sec:intro} \\
+$S, \Gamma(S), U, V$ & Finite sample, bipartite incidence graph, coordinate projections & Section~\ref{sec:intro} \\
+$\deg_S(x), \deg_S(w)$ & Degrees of inputs $x \in U$ and $w \in V$ in $\Gamma(S)$ & Section~\ref{sec:intro} \\
+$L(a, b)$ & Sharp universal lower envelope $\max\{a, b, a + b - 2\}$ & Section~\ref{sec:intro} \\
+$P, N, P_{-i}, \rho(P)$ & Finite witness, size $|P|$, coordinate projection, density & Section~\ref{sec:upper} \\
+$D(\phi), I, J$ & Active directions of $\phi$ and coordinate supports in $U, V$ & Section~\ref{sec:upper} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{HMWopen2024}
+S. Hanneke, S. Moran, and T. Waknine,
+\emph{Open problem: Direct sums in learning theory},
+Proceedings of the 37th Conference on Learning Theory (COLT), PMLR 247 (2024), 5325--5329.
+
+\bibitem{HMWlist2024}
+S. Hanneke, S. Moran, and T. Waknine,
+\emph{List sample compression and uniform convergence},
+Proceedings of the 37th Conference on Learning Theory (COLT), PMLR 247 (2024), 2360--2388.
+
+\bibitem{HMMS2026}
+S. Hanneke, Q. Meng, S. Moran, and A. Shaeiri,
+\emph{An optimal Sauer lemma over $k$-ary alphabets},
+arXiv:2604.12952v1, 2026.
+
+\bibitem{Pab2026}
+C. Pabbaraju,
+\emph{The optimal sample complexity of multiclass and list learning},
+arXiv:2604.24749v5, 2026.
+
+\bibitem{MathBrainRepo}
+Y. Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit 44fc2652c52c,
+\url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y. Shmalo,
+\emph{Math Brain},
+Zenodo, doi:10.5281/zenodo.24150837,
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y. Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit adfee1819ee9,
+\url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}
