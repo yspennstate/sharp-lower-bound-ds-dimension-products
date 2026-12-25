@@ -1,5 +1,7 @@
 # A sharp lower bound for DS dimension under products and a counterexample to a stated product inequality
 
+Zenodo: [doi:10.5281/zenodo.24720211](https://doi.org/10.5281/zenodo.24720211) (all versions).
+
 **Author:** Yitzchak Shmalo (Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem)
 
 ## Overview
