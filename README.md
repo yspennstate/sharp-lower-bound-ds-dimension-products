@@ -14,7 +14,7 @@ attained for every $(a, b) \ge (0, 0)$ (in particular, full binary classes on $a
 
 ## Repository contents
 
-- `main.tex` / `main.pdf`: Manuscript source and compiled PDF.
+- `main.tex` / [`main.pdf`](main.pdf): Manuscript source and compiled PDF.
 - `figures/`: Clean vector PDF figures (`fig1_ds_product_lower_envelope.pdf`, `fig2_binary_counterexample_structure.pdf`, `fig3_multiclass_referee_audit.pdf`).
 - `explore.py`: Exact finite DS checker, independent brute-force subset checker, full-class grid enumeration ($1 \le n, m \le 4$), binary/multiclass product surveys, and support-spanning/density verification.
 - `audit_product.py`: Separate tensor-generator and zero-factor exact audit.
